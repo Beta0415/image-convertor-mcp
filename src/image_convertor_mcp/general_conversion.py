@@ -5,6 +5,7 @@ General Conversion Module - Convertable Formats: JPEG, PNG, BMP, TIFF, ICO, WEBP
 
 from pathlib import Path
 from typing import Optional, List, Dict, Tuple, Iterable
+import gc
 
 from PIL import Image, UnidentifiedImageError
 
@@ -92,6 +93,7 @@ def build_ico_images(img: Image.Image, sizes: Iterable[int]) -> List[Image.Image
             src = src.convert("RGBA")
         except Exception:
             src = src.convert("RGB")
+    
     for s in sizes:
         if src.size == (s, s):
             images.append(src.copy())
@@ -156,7 +158,7 @@ def save_image(
     elif out_fmt == "ICO":
         # Build Multi-res Icon
         images = build_ico_images(img, ico_sizes)
-        # Pillow Expects "sizes" kw OR a List via "append_images" (for .ico it’s "sizes")
+        # Pillow Expects "sizes" kw OR a List via "append_images" (for .ico it's "sizes")
         save_kwargs["sizes"] = [(im.width, im.height) for im in images]
         # Save Using the Largest as Base; Pillow Constructs ICO from it.
         images[0].save(out_path, format="ICO", **save_kwargs)

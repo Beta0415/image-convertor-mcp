@@ -5,6 +5,7 @@ GIF Creation Module - Convert Multiple Images to GIF Format
 
 from pathlib import Path
 from PIL import Image
+import gc
 
 # Import Supported Formats and Utility Functions From the Main Conversion Module
 from .general_conversion import SUPPORTED_OUT_FORMATS, generate_unique_filename
@@ -295,6 +296,8 @@ def convert_images_to_gif(
                         # For RGB, Convert RGBA/LA to RGB, Others as-is
                         if img.mode in ('RGBA', 'LA'):
                             img = img.convert('RGB')
+                        elif img.mode in ('P', 'L'):
+                            img = img.convert('RGB')
                     elif color_mode == "L":
                         # For Grayscale, Convert Any Mode to L
                         img = img.convert('L')
@@ -384,3 +387,6 @@ def convert_images_to_gif(
     
     except Exception as e:
         raise RuntimeError(f"Failed to create GIF: {e}")
+    finally:
+        # Simple Memory Cleanup
+        gc.collect()

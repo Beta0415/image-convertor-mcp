@@ -1,6 +1,6 @@
 [project]
 name = "image-convertor-mcp"
-version = "0.1.1"
+version = "0.1.6"
 description = "Model Context Protocol Server for Image File Format Conversion"
 readme = "README.md"
 requires-python = ">=3.9"

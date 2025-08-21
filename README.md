@@ -99,6 +99,17 @@ The server runs over stdio and can be integrated with any MCP-compatible client.
 - reportlab for PDF generation
 - Internet connection (for some format conversions)
 
+## Changelog
+
+### Version 0.1.6
+- **Bug Fix**: Fixed MCP server completion issue where tools would appear "stuck" in processing state
+- **Bug Fix**: Fixed argument error in MCP tool execution that was preventing tools from running
+- **Performance**: Optimized memory usage and resource management via garbage collection
+- **Performance**: Added comprehensive warning capture and reporting for MCP tools with optional parameters
+
+### Version 0.1.1
+- Initial release with core image conversion functionality
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

@@ -4,6 +4,7 @@ PDF Conversion Module - Converts Multiple Image Files Into Single PDF File
 
 from pathlib import Path
 from PIL import Image
+import gc
 
 # Import From General Conversion Module
 from .general_conversion import SUPPORTED_OUT_FORMATS, generate_unique_filename
@@ -293,6 +294,9 @@ def convert_images_to_pdf(
         
     except Exception as e:
         raise RuntimeError(f"Failed to create PDF: {e}")
+    finally:
+        # Simple Memory Cleanup
+        gc.collect()
 
 def get_file_order(folder_path: str, sort_order: str) -> list:
     """
